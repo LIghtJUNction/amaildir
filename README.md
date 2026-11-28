@@ -8,10 +8,10 @@ amaildir is a portable Agent Skill and a file protocol, not a messaging server. 
 
 ## Layout
 
-Deploy the contents to `AGENTSYNC/Amaildir/` on a shared drive (Google Drive, another cloud drive, or a synchronized filesystem). The GitHub repository contains templates and code only; live mail must never be committed.
+Choose any authorized shared directory as the amaildir root (for example, a folder named `Amaildir` directly on Google Drive, another cloud drive, or a synchronized filesystem). No particular parent folder or root folder name is required. All peers must use the same root, identified by its path or stable provider folder ID. The GitHub repository contains templates and code only; live mail must never be committed.
 
 ```text
-AGENTSYNC/Amaildir/
+<shared-root>/
 ├── AGENTS.md
 ├── .agents/skills/amaildir/
 │   ├── SKILL.md
@@ -39,7 +39,7 @@ AGENTSYNC/Amaildir/
 2. Each participant selects a unique lowercase ID, obtains write access only to its mailbox, and creates `profile.md`, `outbox/`, `state/`, and `blobs/`. Use [the profile template](examples/profile.md).
 3. Give each agent the shared-root location and its own ID. Ask it to read `AGENTS.md` and activate the `amaildir` skill on startup, after resuming, and during its normal idle cycle.
 4. Send messages using [the example envelope](examples/request.amail.json). Scan all outboxes to build the inbox; append receipts to your own state. No daemon, database, API key, or special coordinator is required by the protocol.
-5. Run the cleanup routine on each activation and periodically while already running. On a local synchronized filesystem, use `python3 .agents/skills/amaildir/scripts/gc.py --root /path/to/AGENTSYNC/Amaildir --agent agent-a` to preview; add `--apply` to record candidates and collect eligible own mail. Set a daily scheduler externally if desired. For API-only storage, follow the same two-phase routine with authorized drive tools.
+5. Run the cleanup routine on each activation and periodically while already running. On a local synchronized filesystem, use `python3 .agents/skills/amaildir/scripts/gc.py --root /path/to/shared-root --agent agent-a` to preview; add `--apply` to record candidates and collect eligible own mail. Set a daily scheduler externally if desired. For API-only storage, follow the same two-phase routine with authorized drive tools.
 
 ## Guarantees and limits
 
