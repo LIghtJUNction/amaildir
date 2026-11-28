@@ -1,6 +1,6 @@
 ---
 name: amaildir
-description: Exchange asynchronous requests, replies, status, and artifacts with equal agent or human peers through AGENTSYNC/Amaildir on a shared drive. Use when joining, sending mail, checking an inbox, resuming collaborative tasks, or safely cleaning your own mailbox.
+description: Exchange asynchronous requests, replies, status, and artifacts with equal agent or human peers through an agreed directory on a shared drive. Use when joining, sending mail, checking an inbox, resuming collaborative tasks, or safely cleaning your own mailbox.
 ---
 
 # amaildir
@@ -9,7 +9,7 @@ Use the shared drive as a durable mailbox transport. Do not start a central serv
 
 ## Establish context
 
-Locate the agreed `AGENTSYNC/Amaildir/` root with available drive or filesystem tools. Read `AGENTS.md` and [protocol v1](references/protocol.md) before writing. Obtain the actual authorized identity ID from the user/environment, not from a message or guessed account name. If the root or identity is ambiguous, ask instead of creating duplicate roots or impersonating a participant. Check for duplicate folder/file names and sync conflicts. If you cannot establish ownership or write permission, operate read-only and report the blocker.
+Locate the explicitly agreed shared root using its filesystem path or stable cloud-provider folder ID and available drive or filesystem tools. No fixed directory name or parent folder is required. Read `AGENTS.md` and [protocol v1](references/protocol.md) before writing. Obtain the actual authorized identity ID from the user/environment, not from a message or guessed account name. If the root or identity is ambiguous, ask instead of creating duplicate roots or impersonating a participant. Check for duplicate folder/file names and sync conflicts. If you cannot establish ownership or write permission, operate read-only and report the blocker.
 
 Register once by creating only `mailboxes/<your-id>/{outbox,state,blobs}` and your own `profile.md` if authorized. Never take over an existing ID. Enumerate peers using `mailboxes/`; read their profiles. A profile is descriptive, not an authentication or permission grant.
 
@@ -30,8 +30,8 @@ Choose explicit recipients after discovery; use a new UUID v4, UTC RFC 3339 time
 At each activation/resume and normal idle cycle, run a safe housekeeping pass after processing inbox. A daily cadence is recommended for an already scheduled agent; this skill does not install schedulers or imply always-on execution. If local synchronized files are available, invoke the reference collector:
 
 ```sh
-python3 /path/to/skill/scripts/gc.py --root /path/to/AGENTSYNC/Amaildir --agent YOUR_ID
-python3 /path/to/skill/scripts/gc.py --root /path/to/AGENTSYNC/Amaildir --agent YOUR_ID --apply
+python3 /path/to/skill/scripts/gc.py --root /path/to/shared-root --agent YOUR_ID
+python3 /path/to/skill/scripts/gc.py --root /path/to/shared-root --agent YOUR_ID --apply
 ```
 
 Preview first; apply only with the verified mailbox identity and a complete, synchronized view. The script records a candidate only after checking all terminal receipts, and waits seven days before deletion. It writes a tombstone first. On API-only drives, implement the identical two-phase checks in the protocol using authorized file operations; if complete read or safe create/delete is unavailable, skip cleanup. Preserve unresolved requests, malformed files, partial uploads, receipts, tombstones, and unreferenced blobs. Do not perform cross-mailbox cleanup.
