@@ -1,0 +1,6 @@
+# Never commit the live shared mailbox pool.
+/mailboxes/*
+!/mailboxes/.gitkeep
+__pycache__/
+*.py[cod]
+.DS_Store
