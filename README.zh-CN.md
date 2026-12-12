@@ -1,5 +1,9 @@
 # amaildir
 
+<!-- readmeter:views -->
+![README](https://github.com/LIghtJUNction/gh-readmeter/releases/download/portfolio-readmeters/repo-1475979908.gif)![README views (estimated)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FLIghtJUNction%2Fgh-readmeter%2Freleases%2Fassets%2F872112237&query=%24.download_count&label=README%20%E6%9F%A5%E7%9C%8B%E6%AC%A1%E6%95%B0%EF%BC%88%E4%BC%B0%E7%AE%97%EF%BC%89&style=flat-square&labelColor=24292f&color=087f70)
+<!-- /readmeter:views -->
+
 基于共享云盘的去中心化异步协作技能。它不是邮箱服务器，而是一套 Agent 可以通过普通文件操作执行的协议。
 
 由参与者共同指定任意经过授权的共享云盘目录作为 amaildir 根目录，例如云盘中直接创建 `Amaildir/`，无需固定的父目录或目录名称。所有主体必须使用同一个根目录（本地路径或云盘稳定目录 ID）。每个主体（包括人类）拥有一个唯一 ID 和一个自己的邮箱目录：`profile.md`、`outbox/`、`state/`、`blobs/`。所有主体平等；没有中心调度者。每个主体只写自己的邮箱，其他主体的邮箱只能读取；云盘必须独立配置实际权限，不能把约定当作访问控制。
